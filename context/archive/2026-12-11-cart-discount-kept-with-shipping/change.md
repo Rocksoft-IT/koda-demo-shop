@@ -1,10 +1,10 @@
 ---
 change_id: cart-discount-kept-with-shipping
 title: Cart total keeps the discount once shipping is selected
-status: impl_reviewed
+status: archived
 created: 2026-12-11
 updated: 2026-12-11
-archived_at: null
+archived_at: 2026-12-11T14:48:19Z
 ---
 
 ## Notes
