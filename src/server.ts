@@ -21,7 +21,13 @@ app.get("/api/products/:id", (req, res) => {
 });
 app.get("/api/search", (req, res) => res.json(searchProducts(String(req.query.q ?? ""))));
 
-app.post("/api/carts/:id/lines", (req, res) => res.json(addLine(cartFor(req.params.id), req.body.productId, req.body.quantity ?? 1)));
+app.post("/api/carts/:id/lines", (req, res) => {
+  try {
+    res.json(addLine(cartFor(req.params.id), req.body.productId, req.body.quantity ?? 1));
+  } catch (e) {
+    res.status(400).json({ error: (e as Error).message });
+  }
+});
 app.post("/api/carts/:id/discount", (req, res) => {
   try {
     res.json(applyDiscount(cartFor(req.params.id), req.body.code));

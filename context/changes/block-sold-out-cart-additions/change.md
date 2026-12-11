@@ -1,7 +1,7 @@
 ---
 change_id: block-sold-out-cart-additions
 title: Block sold-out and over-stock quantities from being added to the cart
-status: planned
+status: implementing
 created: 2026-12-11
 updated: 2026-12-11
 archived_at: null

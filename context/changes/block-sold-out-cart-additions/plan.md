@@ -41,8 +41,8 @@ Stock is checked in `addLine` against the units already in the cart; the route r
 
 ### Phase 1: Block sold-out and over-stock additions
 #### Automated
-- [ ] 1.1 `npm test` exits 0, including new cases for each acceptance criterion
-- [ ] 1.2 `npm run typecheck` exits 0
-- [ ] 1.3 `git diff --quiet 5f33fca -- src/checkout.ts` exits 0
+- [x] 1.1 `npm test` exits 0, including new cases for each acceptance criterion
+- [x] 1.2 `npm run typecheck` exits 0
+- [x] 1.3 `git diff --quiet 5f33fca -- src/checkout.ts` exits 0
 #### Manual
 - [ ] 1.4 Adding the Café Crème Mug to a cart through the shop shows a message that none are left
