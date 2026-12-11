@@ -110,19 +110,19 @@ The new 10 s default provider timeout bounds how long a customer waits before se
 
 ### Phase 1: Failed payments return an error
 #### Automated
-- [x] 1.1 `npm test` passes, including `test/checkout.test.ts`
-- [x] 1.2 Failed payment (timeout, provider down, declined) returns 402 with the payment_failed error and creates no order
-- [x] 1.3 Cart lines are unchanged after a failed payment and an immediate retry succeeds
-- [x] 1.4 Successful payment still returns 201 with the order
-- [x] 1.5 `npm run typecheck` passes
+- [x] 1.1 `npm test` passes, including `test/checkout.test.ts` — b5ca0d3
+- [x] 1.2 Failed payment (timeout, provider down, declined) returns 402 with the payment_failed error and creates no order — b5ca0d3
+- [x] 1.3 Cart lines are unchanged after a failed payment and an immediate retry succeeds — b5ca0d3
+- [x] 1.4 Successful payment still returns 201 with the order — b5ca0d3
+- [x] 1.5 `npm run typecheck` passes — b5ca0d3
 #### Manual
 - [ ] 1.6 With the payment provider stopped, `curl -i -X POST localhost:3000/api/carts/c1/checkout` returns 402 and the error body, not 200
 
 ### Phase 2: Storefront checkout page shows the error
 #### Automated
-- [ ] 2.1 `npm test` passes, including `test/checkout-client.test.ts`
-- [ ] 2.2 `submitCheckout` reports error for 402, 500, 200 `{ok:true}` and a network failure, and success only for 201
-- [ ] 2.3 `grep -q 'id="try-again"' public/checkout.html` and `grep -q 'id="checkout-error"' public/checkout.html`
-- [ ] 2.4 `npm run typecheck` passes
+- [x] 2.1 `npm test` passes, including `test/checkout-client.test.ts`
+- [x] 2.2 `submitCheckout` reports error for 402, 500, 200 `{ok:true}` and a network failure, and success only for 201
+- [x] 2.3 `grep -q 'id="try-again"' public/checkout.html` and `grep -q 'id="checkout-error"' public/checkout.html`
+- [x] 2.4 `npm run typecheck` passes
 #### Manual
 - [ ] 2.5 On `http://localhost:3000/checkout.html` with the payment provider unreachable, submitting shows the single error and a Try again button, never the success view; pressing it returns to the form and submitting again works at once
