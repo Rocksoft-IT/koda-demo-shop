@@ -65,8 +65,8 @@ Vitest unit tests on `src/cart.ts` (the repo's runner, `context/foundation/tech-
 
 ### Phase 1: Regression tests and total recalculation fix
 #### Automated
-- [x] 1.1 Regression test in `test/cart.test.ts` fails on the unfixed code and passes after the fix
-- [x] 1.2 `npm test` passes
-- [x] 1.3 `npm run typecheck` passes
+- [x] 1.1 Regression test in `test/cart.test.ts` fails on the unfixed code and passes after the fix — 23d8623
+- [x] 1.2 `npm test` passes — 23d8623
+- [x] 1.3 `npm run typecheck` passes — 23d8623
 #### Manual
 - [ ] 1.4 Via the running shop, adding a Linen Shirt, applying WELCOME10 and choosing standard shipping shows subtotal - 10% + shipping
