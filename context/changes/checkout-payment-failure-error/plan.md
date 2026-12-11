@@ -120,9 +120,9 @@ The new 10 s default provider timeout bounds how long a customer waits before se
 
 ### Phase 2: Storefront checkout page shows the error
 #### Automated
-- [x] 2.1 `npm test` passes, including `test/checkout-client.test.ts`
-- [x] 2.2 `submitCheckout` reports error for 402, 500, 200 `{ok:true}` and a network failure, and success only for 201
-- [x] 2.3 `grep -q 'id="try-again"' public/checkout.html` and `grep -q 'id="checkout-error"' public/checkout.html`
-- [x] 2.4 `npm run typecheck` passes
+- [x] 2.1 `npm test` passes, including `test/checkout-client.test.ts` — f35ff19
+- [x] 2.2 `submitCheckout` reports error for 402, 500, 200 `{ok:true}` and a network failure, and success only for 201 — f35ff19
+- [x] 2.3 `grep -q 'id="try-again"' public/checkout.html` and `grep -q 'id="checkout-error"' public/checkout.html` — f35ff19
+- [x] 2.4 `npm run typecheck` passes — f35ff19
 #### Manual
 - [ ] 2.5 On `http://localhost:3000/checkout.html` with the payment provider unreachable, submitting shows the single error and a Try again button, never the success view; pressing it returns to the form and submitting again works at once
