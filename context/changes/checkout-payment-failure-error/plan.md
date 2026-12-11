@@ -110,11 +110,11 @@ The new 10 s default provider timeout bounds how long a customer waits before se
 
 ### Phase 1: Failed payments return an error
 #### Automated
-- [ ] 1.1 `npm test` passes, including `test/checkout.test.ts`
-- [ ] 1.2 Failed payment (timeout, provider down, declined) returns 402 with the payment_failed error and creates no order
-- [ ] 1.3 Cart lines are unchanged after a failed payment and an immediate retry succeeds
-- [ ] 1.4 Successful payment still returns 201 with the order
-- [ ] 1.5 `npm run typecheck` passes
+- [x] 1.1 `npm test` passes, including `test/checkout.test.ts`
+- [x] 1.2 Failed payment (timeout, provider down, declined) returns 402 with the payment_failed error and creates no order
+- [x] 1.3 Cart lines are unchanged after a failed payment and an immediate retry succeeds
+- [x] 1.4 Successful payment still returns 201 with the order
+- [x] 1.5 `npm run typecheck` passes
 #### Manual
 - [ ] 1.6 With the payment provider stopped, `curl -i -X POST localhost:3000/api/carts/c1/checkout` returns 402 and the error body, not 200
 

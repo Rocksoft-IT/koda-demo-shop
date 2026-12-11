@@ -11,6 +11,7 @@ export const httpPaymentProvider: PaymentProvider = {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ amountCents, token }),
+      signal: AbortSignal.timeout(Number(process.env.PAYMENTS_TIMEOUT_MS) || 10_000),
     });
     if (!res.ok) throw new Error(`Payment failed: ${res.status}`);
     return (await res.json()) as { id: string };
@@ -24,10 +25,11 @@ export async function checkout(
   provider: PaymentProvider = httpPaymentProvider,
 ): Promise<Order | null> {
   if (cart.lines.length === 0) throw new Error("Cart is empty");
+  let payment: { id: string };
   try {
-    const payment = await provider.charge(cart.totalCents, paymentToken);
-    return createOrder(customerId, cart, payment.id);
+    payment = await provider.charge(cart.totalCents, paymentToken);
   } catch {
     return null;
   }
+  return createOrder(customerId, cart, payment.id);
 }

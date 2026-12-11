@@ -33,7 +33,11 @@ app.post("/api/carts/:id/shipping", (req, res) => res.json(selectShipping(cartFo
 
 app.post("/api/carts/:id/checkout", async (req, res) => {
   const order = await checkout(cartFor(req.params.id), req.body.customerId, req.body.paymentToken);
-  if (!order) return res.status(200).json({ ok: true });
+  if (!order) {
+    return res
+      .status(402)
+      .json({ error: "payment_failed", message: "The payment did not go through and no order was placed." });
+  }
   carts.delete(req.params.id);
   res.status(201).json(order);
 });
