@@ -1,10 +1,10 @@
 ---
 change_id: checkout-payment-failure-error
 title: Show an error and keep the cart when checkout payment fails
-status: impl_reviewed
+status: archived
 created: 2026-12-11
 updated: 2026-12-11
-archived_at: null
+archived_at: 2026-12-11T15:16:52Z
 ---
 
 ## Notes
