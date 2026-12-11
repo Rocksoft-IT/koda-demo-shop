@@ -29,7 +29,7 @@ Add a private `recalculate(cart)` helper in `src/cart.ts` that sets `totalCents 
 ## Increments
 | # | Name | Phases | Depends on | User-visible | Status | PR |
 |---|---|---|---|---|---|---|
-| 1 | Cart total keeps discount with shipping | 1 | — | yes | pending | — |
+| 1 | Cart total keeps discount with shipping | 1 | — | yes | in-progress | — |
 
 ## Phase 1: Regression tests and total recalculation fix
 
