@@ -33,7 +33,7 @@ export function addLine(cart: Cart, productId: string, quantity: number): Cart {
   const existing = cart.lines.find((l) => l.productId === productId);
   if (existing) existing.quantity += quantity;
   else cart.lines.push({ productId, quantity });
-  cart.totalCents = subtotalCents(cart) - cart.discountCents + shippingCents(cart);
+  recalculate(cart);
   return cart;
 }
 
@@ -42,16 +42,20 @@ export function applyDiscount(cart: Cart, code: string): Cart {
   if (rate === undefined) throw new Error("Unknown discount code");
   cart.discountCode = code.toUpperCase();
   cart.discountCents = Math.round(subtotalCents(cart) * rate);
-  cart.totalCents = subtotalCents(cart) - cart.discountCents + shippingCents(cart);
+  recalculate(cart);
   return cart;
 }
 
 export function selectShipping(cart: Cart, method: ShippingMethod): Cart {
   cart.shipping = method;
-  cart.totalCents = subtotalCents(cart) + shippingCents(cart);
+  recalculate(cart);
   return cart;
 }
 
 function shippingCents(cart: Cart): number {
   return cart.shipping ? SHIPPING_CENTS[cart.shipping] : 0;
+}
+
+function recalculate(cart: Cart): void {
+  cart.totalCents = subtotalCents(cart) - cart.discountCents + shippingCents(cart);
 }
