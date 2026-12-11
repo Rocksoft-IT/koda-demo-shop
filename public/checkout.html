@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Checkout</title>
+</head>
+<body>
+  <h1>Checkout</h1>
+  <form id="checkout-form">
+    <label>Cart id <input name="cartId" required></label>
+    <label>Customer id <input name="customerId" required></label>
+    <label>Payment token <input name="paymentToken" required></label>
+    <button type="submit" id="pay">Pay</button>
+  </form>
+  <div id="checkout-error" hidden>
+    <p>The payment did not go through and no order was placed.</p>
+    <button type="button" id="try-again">Try again</button>
+  </div>
+  <div id="checkout-success" hidden>
+    <p>Thank you, your order was placed.</p>
+  </div>
+  <script type="module">
+    import { submitCheckout } from "./checkout-client.js";
+
+    const form = document.getElementById("checkout-form");
+    const errorBox = document.getElementById("checkout-error");
+    const successBox = document.getElementById("checkout-success");
+    const setBusy = (busy) => form.querySelectorAll("input, button").forEach((el) => (el.disabled = busy));
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      setBusy(true);
+      errorBox.hidden = true;
+      const result = await submitCheckout(fetch.bind(window), data.get("cartId"), {
+        customerId: data.get("customerId"),
+        paymentToken: data.get("paymentToken"),
+      });
+      if (result.status === "success") {
+        form.hidden = true;
+        successBox.hidden = false;
+      } else {
+        errorBox.hidden = false;
+      }
+    });
+
+    document.getElementById("try-again").addEventListener("click", () => {
+      errorBox.hidden = true;
+      setBusy(false);
+    });
+  </script>
+</body>
+</html>

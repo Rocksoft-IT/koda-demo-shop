@@ -20,3 +20,4 @@ npm test
 - `src/orders.ts` - order history
 - `src/auth.ts` - sign-in and password reset
 - `src/server.ts` - the HTTP API and the static shop front in `public/`
+- `public/checkout.html` - the checkout page (with `public/checkout-client.js`): shows an error and a Try again button when the payment fails
