@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Demo Shop</title>
+<style>body{font-family:system-ui;margin:2rem;max-width:56rem}li{margin:.4rem 0}</style></head>
+<body>
+<h1>Demo Shop</h1>
+<input id="q" placeholder="Search products"><ul id="list"></ul>
+<script type="module">
+const list = document.getElementById("list");
+const render = (items) => list.innerHTML = items.map(p =>
+  `<li>${p.name} - ${(p.priceCents/100).toFixed(2)} PLN ${p.stock === 0 ? "(sold out)" : ""}</li>`).join("");
+render(await (await fetch("/api/products")).json());
+document.getElementById("q").addEventListener("input", async (e) =>
+  render(e.target.value ? await (await fetch("/api/search?q=" + encodeURIComponent(e.target.value))).json()
+                        : await (await fetch("/api/products")).json()));
+</script>
+</body>
+</html>
