@@ -4,3 +4,5 @@
 
 ## QA brief (for the preview check)
 - **Applies to browser QA:** no (the change is in the cart service; the shop page has no add-to-cart button, so it is checked through the cart service itself)
+
+**Status:** Ready to merge; nothing to check by hand in the browser.
