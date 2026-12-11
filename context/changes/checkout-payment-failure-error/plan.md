@@ -33,7 +33,7 @@ Keep `checkout()` returning `Order | null` (null = payment failed) so its contra
 ## Increments
 | # | Name | Phases | Depends on | User-visible | Status | PR |
 |---|---|---|---|---|---|---|
-| 1 | Checkout payment failure returns an error and the page shows it | 1-2 | — | yes | in-progress | — |
+| 1 | Checkout payment failure returns an error and the page shows it | 1-2 | — | yes | done | — |
 
 ## Phase 1: Failed payments return an error
 ### Overview
